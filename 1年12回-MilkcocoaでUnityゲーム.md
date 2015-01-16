@@ -190,7 +190,7 @@ public class SumouAnim : MonoBehaviour {
 
 * 同様にして、走るアニメもMake Transitionでつなげてみよう。パラメータは、Walkが0.1、Runが1程度がよさそう
 
-
+# Faceのエラーは次回
 
 
 
