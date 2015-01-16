@@ -143,7 +143,49 @@ public class CPlayer : MonoBehaviour {
 * それ以外の切り替えは、なるべくAnimatorにフラグを設定
 
 ## アニメーターを自作
-1. [Project]>[Create]>[Animator Controller]で、新しいアニメーターを作成する
+1. [Project]>[Create]>[Animator Controller]で、新しいアニメーターを作成して、任意の名前をつける
+1. 作成したアニメーターをダブルクリックして、[Animator]ビューで表示
+1. [Animator]ビューで[Layers]の[+]を押してLayerを追加したら、Nameを「face」にする
+1. [SD_unitychan_motion_Generic]アニメーターを開いて、[Standing(loop)][Walking(loop)][Running(loop)]をコピーして、新しく作成したアニメーターに貼り付ける
+1. [Parameters]の[+]を押して、[Float]を選び、「vel」という名前にする
+1. [Parameters]の[+]を押して、[Trigger]を選び、「jump」という名前にする
+1. [Standing(loop)]で右クリック>[Make Transition]を選んで、[Walking(loop)]に接続
+1. 作成したTransitionをクリックして選んで、[Conditions]を[vel]に変更して、[Greater]、パラメータは仮に「1」にして様子を見る
+1. [Walking(loop)]を右クリック>[Make Transition]を選んで、[Standing(loop)]に接続
+1. [Walking]>[Standing]のTransitionを選択して、[Conditions]を[vel]に変更して、[Less]、パラメータは仮に「1」にして様子を見る
+
+以上ができたら、ひとまず様子を見る。
+
+1. [Project]に作成した新しいアニメーターを、ユニティちゃんの[Animator]>[Controller]にドラッグ＆ドロップ
+1. [Idle Changer(Script)]の左のチェックを外して無効にする
+1. [Project]>[Create]>[C# Script]で新しいスクリプトを作成して、「SumouAnim」などの名前にして、エディタで開く
+1. 「IdleChanger」(元)を参考にして作成
+1. 元の12行目の[RequireComponent・・・]の行をコピーして、同じような場所に貼り付ける
+1. 元の19行目の[private Animator anim;]をコピーして、同じような場所に貼り付ける
+1. 元の33行目の[anim = Get・・・]の行を、同じような場所に貼り付ける
+
+````cs
+using UnityEngine;
+using System.Collections;
+
+// Require these components when using this script
+[RequireComponent(typeof(Animator))]
+
+public class SumouAnim : MonoBehaviour {
+	private Animator anim;						// Animatorへの参照
+
+	// Use this for initialization
+	void Start () {
+		anim = GetComponent<Animator> ();
+	}
+	
+	// Update is called once per frame
+	void Update () {
+		anim.SetFloat("vel",rigidbody.velocity.magnitude);
+	}
+}
+````
+
 
 
 
