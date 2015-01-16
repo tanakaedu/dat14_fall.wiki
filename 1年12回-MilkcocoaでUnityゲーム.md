@@ -71,7 +71,8 @@ Unityの新しいProjectを作成して開発をする。
 1. [Project]ビュー>[Create]>[C# Script]で新しいスクリプトを作成して、「CPlayer」に名前を変更
 1. 作成した[CPlayer]を、[Player]オブジェクトにドラッグ＆ドロップして割り当てる
 1. 作成したCPlayer.csをダブルクリックして、エディタで開く
->|cs|
+
+````cs
 using UnityEngine;
 using System.Collections;
 
@@ -99,7 +100,61 @@ public class CPlayer : MonoBehaviour {
 		}
 	}
 }
-||<
+````
+
+# Unityちゃんを試しに実装してみる
+1. [Unity chan! 公式サイトのガイドライン](http://unity-chan.com/contents/guideline/)に接続して、ライセンスを確認後、ページ下の「ユニティちゃんライセンス」にチェックして「データをダウンロードする」を押す
+1. 3Dの通常か、SDのユニティちゃんをダウンロード
+1. ダウンロードしたunitypackageファイルを、Unityの[Project]ビューにドラッグ＆ドロップして、すべてインポートする
+1. [Project]ビューの[UnityChan]>[Prefabs]>[Directional light for UnityChan]を、[Hierarchy]ビューにドラッグ＆ドロップ
+1. [Project]ビューの[UnityChan]>[SD_unity chan]>[Prefabs]>[SD_unitychan_generic]を、[Hierarchy]ビューにドラッグ＆ドロップ
+1. [Hierarchy]ビューにドロップしたユニティちゃんをPlayerの子供にする
+1. [Player]オブジェクトの[Mesh Renderer]を無効にする
+1. ユニティちゃんのX,Z座標を0、Y座標を-0.5にする
+1. [Directional light]があると、ユニティちゃんの影が見えなくなるので、[Directional Light]は削除
+1. 影をきれいにするには、[Directional light for UnityChan]を選択して、[Inspector]の[Light]の[Resolution]を[High Resolution]などに変更する
+
+# ユニティちゃんのアニメを制御する
+現在は組み込みのアクションと表情になっているので、自前で制御することを目指す。
+
+## 各スクリプトの役割
+### Idle Changer
+矢印キーに応じて、アニメを切り替える
+
+### Spring Manager
+髪の毛などに物理挙動を与える
+
+### Random Wind
+* ランダムに風を吹かせる
+* 風を吹かせるチェックの描画
+
+### Auto Blinkfor SD
+* 自動まばたき
+
+### Face Update
+* 表情の制御。
+* 表情のインターフェースの描画。
+
+## モーションデータ
+* SD_unitychan_motion_Genric で制御
+* アニメーションデータ本体は、[Project]>[UnityChan]>[SD_unitychan]>[Animations]>[SD_unitychan_motion_Generic]のモデル内
+* アニメーションの切り替えのAnimatorは、上記のパスのAnimatorアイコン
+* 最初のアニメは、Animator.Play(アニメ名)で切り替え
+* それ以外の切り替えは、なるべくAnimatorにフラグを設定
+
+## アニメーターを自作
+1. [Project]>[Create]>[Animator Controller]で、新しいアニメーターを作成する
+
+
+
+
+
+
+
+
+
+
+
 
 
 
