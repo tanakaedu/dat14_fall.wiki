@@ -158,7 +158,9 @@ public class CPlayer : MonoBehaviour {
 
 1. [Project]に作成した新しいアニメーターを、ユニティちゃんの[Animator]>[Controller]にドラッグ＆ドロップ
 1. [Idle Changer(Script)]の左のチェックを外して無効にする
-1. [Project]>[Create]>[C# Script]で新しいスクリプトを作成して、「SumouAnim」などの名前にして、エディタで開く
+1. [Project]>[Create]>[C# Script]で新しいスクリプトを作成して、「SumouAnim」などの名前にする
+1. [SumouAnim]を[Hierarchy]ビューの[SD_unitychan_generic]オブジェクトにドラッグ＆ドロップ
+1. [SumouAnim]をダブルクリックしてエディタで開く
 1. 「IdleChanger」(元)を参考にして作成
 1. 元の12行目の[RequireComponent・・・]の行をコピーして、同じような場所に貼り付ける
 1. 元の19行目の[private Animator anim;]をコピーして、同じような場所に貼り付ける
@@ -181,11 +183,12 @@ public class SumouAnim : MonoBehaviour {
 	
 	// Update is called once per frame
 	void Update () {
-		anim.SetFloat("vel",rigidbody.velocity.magnitude);
+		anim.SetFloat("vel",transform.parent.rigidbody.velocity.magnitude);
 	}
 }
 ````
 
+* 同様にして、走るアニメもMake Transitionでつなげてみよう。パラメータは、Walkが0.1、Runが1程度がよさそう
 
 
 
