@@ -31,10 +31,18 @@ http://docs-jp.unity3d.com/Documentation/Manual/TargetMatching.html
 - 地面から離れた時に、ongroundトリガーをリセットする
 - Idle<>Walk<>Runの間の条件にongroundを追加して、地面中じゃないと移行しないようにする。
 - PhysicMaterialを作成して、Bouncenessを0。CombineをMinimumにする
-- RigidbodyのDragを調整して、最高速を調整できる
 - 移動時に、加速する値が斜めを考慮していないので、調整する
+- RigidbodyのDragを調整して、最高速を調整できる
 
 (以上で動作がまだおかしいとき)
 - 立ち、歩き、走りからJumpToTopへのAtomic以外は全て外す
 - JumpToTopからTopToGroundへのトランジションを作成
+
+# 加速の仕方をプログラムで制御
+RididbodyのDragで速度調整をしたが、それだとジャンプの挙動にも影響がでる。また、着地時とジャンプ中で操作性を変えることもできないので、速度の制御はプログラムで行うこととする。
+
+## 方針
+- 移動はRigidbodyのvelocityを利用
+- x-z方向の減速に、空気抵抗と同じような処理を入れる。publicで変数を作成して調整できるようにする。
+- ジャンプ中の加速と空気抵抗には、移動中と別のパラメータを設定できるようにする。
 
