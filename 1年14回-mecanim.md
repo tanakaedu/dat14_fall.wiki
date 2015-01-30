@@ -26,12 +26,13 @@ http://docs.unity3d.com/ScriptReference/Animator-applyRootMotion.html
 http://docs-jp.unity3d.com/Documentation/Manual/TargetMatching.html
 
 # 修正
+- Animatorウィンドウのfaceレイヤーを選択して、表情データをドラッグ＆ドロップして用意する
+ - Idle以外のスクリプトは有効にしておいてよい
 - 地面から離れた時に、ongroundトリガーをリセットする
+- Idle<>Walk<>Runの間の条件にongroundを追加して、地面中じゃないと移行しないようにする。
 - PhysicMaterialを作成して、Bouncenessを0。CombineをMinimumにする
 - RigidbodyのDragを調整して、最高速を調整できる
 - 移動時に、加速する値が斜めを考慮していないので、調整する
-- Animatorウィンドウのfaceレイヤーを選択して、表情データをドラッグ＆ドロップして用意する
- - Idle以外のスクリプトは有効にしておいてよい
 
 (以上で動作がまだおかしいとき)
 - 立ち、歩き、走りからJumpToTopへのAtomic以外は全て外す
