@@ -60,4 +60,19 @@
  - 入力x,y,ジャンプを記録
 - Update()で、記録してあった入力x,y,ジャンプで移動操作。ジャンプは使ったらクリアする
 
-# テスト用に、プレイヤーの代わりに敵のAIを持っているものもビルドして、別PCで動作させておく
+#　作業手順
+## WebPlayerの設定を行う
+https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD01-Unity%E3%81%AEWeb%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%80%81Milkcocoa%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%92%E8%BF%BD%E5%8A%A0%28Unity4.6%E8%BF%BD%E8%A8%98%29
+- 上のリンクを開いて、「WebPlayerの設定を行う」を進める
+- 画面設定を解説通り、640x360に変更
+- 「MilkcocoaをUnityのWebページに埋め込む」もやる
+
+## 作業03を参考にログインを作成
+https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD03-%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AE%E5%AE%9F%E8%A3%85%28Unity4.6%E8%BF%BD%E8%A8%98%29
+- CPlayerBase.csに、名前の取得(getPlayerName)と設定(setPlayerName)を追加
+- [SerializeField]を付けると、privateを公開できる
+- sNameはプロパティにしよう(簡単に入力する手段は以下)
+http://qiita.com/RyotaMurohoshi/items/b64b36009ba652b21e2c
+
+# テスト用に、プレイヤーの代わりに敵のAIを持っているものもビルドして、別PCで動作させる
+
