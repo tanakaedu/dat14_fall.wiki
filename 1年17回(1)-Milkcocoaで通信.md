@@ -457,7 +457,7 @@ CMilkcocoaの受信時の処理に、名前が見つからなかった時の追�
 - 見つけたコードの下の行に、以下のコードを追加する
 ```cs
 		// 通信ありの時は、体当たり判定はプレイヤーでしか行わない
-		if ((commObject != null) && (!(this is CPlayer)) {
+		if ((commObject != null) && (!(this is CPlayer))) {
 			return;
 		}
 ```
