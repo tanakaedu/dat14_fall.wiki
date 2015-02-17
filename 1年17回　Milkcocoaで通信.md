@@ -517,6 +517,7 @@ public float DESTROY_TIME = 5f;
 
 # Unity純正のマルチプレイヤーネットワーク
 - [Unity公式ドキュメント](http://docs-jp.unity3d.com/Documentation/Manual/NetworkedMultiplayer.html)
+- [Unity公式ドキュメント-状態同期の詳細](http://docs-jp.unity3d.com/Documentation/Components/net-StateSynchronization.html) Transform,Animation,Rigidbodyを同期できる(らしい)
 
 # 今後のあれこれ
 - テスト用に、敵のAIを持ちつつ、自分の座標を送信するプレハブ＆スクリプトを用意して、別PCで動作させる
