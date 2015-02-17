@@ -515,6 +515,9 @@ public float DESTROY_TIME = 5f;
 		Invoke ("destroyMe",DESTROY_TIME);
 ```
 
+# Unity純正のマルチプレイヤーネットワーク
+- [Unity公式ドキュメント](http://docs-jp.unity3d.com/Documentation/Manual/NetworkedMultiplayer.html)
+
 # 今後のあれこれ
 - テスト用に、敵のAIを持ちつつ、自分の座標を送信するプレハブ＆スクリプトを用意して、別PCで動作させる
 - Skyboxで背景をきれいに
