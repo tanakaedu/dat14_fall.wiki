@@ -382,7 +382,22 @@ Milkcocoa側の作業はこれで終わり。後は全てUnity側の作業にな
 以上で、プレイヤーの操作がMilkcocoaに送信されるようになった。動作を確認するには、以下を追加する。
 
 ## 送信確認
-
+- CMilkcocoaスクリプトをエディタで開く
+- 以下のコードを追加する
+```cs
+	private string slog = "";
+	void OnGUI() {
+		GUI.Label (new Rect (0, 10, 640, 20), slog);
+	}
+```
+- [public void OnRecv]関数を探して、関数の最後に以下の行を追加する
+```cs
+		// 受信データ表示
+		slog = srecv.ToString();
+```
+- 上書き保存をしたら、[File]>[Build & Run]を選んでリビルドする
+- index.htmlを再読み込みをして、ログインしてみよう。成功すると、送信データがGUIで表示される
+- 必要がなくなったら、OnGUI関数をコメントアウトする
 
 # 受信処理
 最後に受信処理を実装する。
