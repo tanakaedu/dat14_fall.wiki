@@ -11,6 +11,7 @@
  - [CMilkcocoaスクリプト](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#cmilkcocoa%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88)
  - [CPlayerBaseスクリプト](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#cplayerbase%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88)
  - [CPlayerスクリプト](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#cplayer%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88)
+ - [送信確認]()
 - [受信処理](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#%E5%8F%97%E4%BF%A1%E5%87%A6%E7%90%86)
  - [CMilkcocoaスクリプト](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#cmilkcocoa%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88-1)
  - [CPlayerBaseスクリプトに機能を追加する](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#cplayerbase%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%81%AB%E6%A9%9F%E8%83%BD%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B)
@@ -216,7 +217,7 @@ using System.Collections.Generic;
 ```html
         <input type="text" name="" id="nm" maxlength="16" />
 ```
-- 2行下にbuttonタグがあるので、以下のように修正。btnというIDで指定できるようにして、表示をlogin!に変更する
+- 下の行にbuttonタグがあるので、以下のように修正。btnというIDで指定できるようにして、表示をlogin!に変更する
 ```html
         <button name="button" id="btn" onClick="clickEvent()">login!</button>
 ```
@@ -258,7 +259,7 @@ function login_error() {
   isLogin = false;
   document.getElementById("btn").style.display="inline";
   textName.style.display="inline";
-  alert("同じ名前のユーザーがすでにいます。");
+  alert("名前が入力されていないか、すでに同じ名前のユーザーがいます。");
 }
 ```
 - 続いて、送受信用の関数を追加しておく
@@ -294,9 +295,9 @@ Milkcocoa側の作業はこれで終わり。後は全てUnity側の作業にな
 - 受信のテスト用に以下の関数を追加する。他のプレイヤーの追加ルーチンはあとで実装する
 ```cs
 	/** milkcocoaから受信*/
-	public void onRecv(string st) {
+	public void OnRecv(string st) {
 		// 届いたデータを分解
-		string [] srecv = st.Split (",");
+		string [] srecv = st.Split (',');
 		srecv[0] = WWW.UnEscapeURL (srecv [0]);
 
 		// 名前で検索
@@ -327,7 +328,7 @@ Milkcocoa側の作業はこれで終わり。後は全てUnity側の作業にな
 			othvel.y = col.gameObject.rigidbody.velocity.y;
 			col.gameObject.rigidbody.velocity = othvel;
 ```
-- 見つけた下に以下のコードを追加する
+- 見つけた行の下に以下のコードを追加する
 ```cs
 			// 当たった相手の名前を取り出してリストに加える
 			sHitList += ","+WWW.EscapeURL(col.gameObject.GetComponent<CPlayerBase>().sName);
@@ -376,6 +377,12 @@ Milkcocoa側の作業はこれで終わり。後は全てUnity側の作業にな
 		}
 	}
 ```
+- 上書き保存
+- Unityに戻って、エラーがないことを確認する
+以上で、プレイヤーの操作がMilkcocoaに送信されるようになった。動作を確認するには、以下を追加する。
+
+## 送信確認
+
 
 # 受信処理
 最後に受信処理を実装する。
@@ -388,7 +395,7 @@ CMilkcocoaの受信時の処理に、名前が見つからなかった時の追�
 	// 敵用のプレハブ
 	public GameObject prefEnemyComm = null;
 ```
-- 「public void OnRecv」関数を探して、if以降を以下のように変更する
+- 「public void OnRecv」関数内のif文を見つけたら一度削除して、以下に変更する
 ```cs
 		if (go == null) {
 			// 見つからないので、敵として新しく追加する
