@@ -50,19 +50,24 @@ Milkcocoaとの送受信メソッド
  - 見つかればエラーを返す
 - Milkcocoaへの送信メソッドSend
  - 送信する文字列を受け取ってJavaScriptの送信関数を呼び出す
-- Milkcocoaからの受信メソッドonRecv
+- Milkcocoaからの受信メソッドOnRecv
  - JavaScriptから呼び出されるメソッド
  - 名前を確認して、合致する名前のプレイヤのonRecv関数に文字列を渡す
  - 名前がない場合はログイン処理を行う
 
+## CPlayerBase
+- 変数の追加
+ - Commオブジェクトを入れておく変数を追加。敵味方いずれにも必要なのでここに入れる
+ - ぶつかった相手のリストをprotectedの文字列で用意
+- 起動時に、Commオブジェクトを検索して取得する
+
 ## CPlayer
 - 変数の追加
  - 受信済みフラグ(isRecved)を用意。最初の1回目は無条件に送信するので初期値はtrue
- - publicでCommMilkcocoaオブジェクトを設定する変数を追加
-- onRecv関数を作成。中身は受信済みフラグを設定するのみ
+- OnRecv関数を作成。中身は受信済みフラグを設定するのみ
 - Update()関数内に送信機能を追加
  - 操作に使ったx,y,ジャンプフラグを記録
- - CommMilkcocoaがnullか、あるいは、受信していない時は何もしない
+ - Commがnullか、あるいは、受信していない時は何もしない
  - 上記以外の時、プレイヤーの情報をテキストにまとめてCMilkcocoaのSendを呼び出して送信する
 
 ## CEnemyMilkcocoa
@@ -70,8 +75,7 @@ Milkcocoaとの送受信メソッド
 - AIは不要なので、新しいプレハブを作り、CEnemyの代わりにこのスクリプトに入れ替える
 - 変数の追加
  - privateで、入力x,y,ジャンプを記録する変数を用意
- - publicで、CommMilkcocoaオブジェクトを設定する変数を追加
-- CMilkcocoaから、受信したデータを受け取るonRectを以下の通り追加
+- CMilkcocoaから、受信したデータを受け取るOnRectを以下の通り追加
  - 現在の座標を直接移動
  - 速度を設定する
  - タグを変更する
@@ -125,8 +129,8 @@ Milkcocoaとの送受信メソッド
 
 # ログインできるようにする
 - 新しくCMilkcocoaというC#スクリプトを作成する
-- [GameObject]>[Create Empty]で、新しい空のゲームオブジェクトを作成して、「CommMilkcocoa」という名前に変更する
-- CMilkcocoaスクリプトを、CommMilkcocoaオブジェクトにドラッグ＆ドロップする
+- [GameObject]>[Create Empty]で、新しい空のゲームオブジェクトを作成して、「Comm」という名前に変更する
+- CMilkcocoaスクリプトを、Commオブジェクトにドラッグ＆ドロップする
 - CMilkcocoaスクリプトを開く
 - 登録されているプレイヤーから、指定の名前のものを選択する関数を用意する。まずはListを使えるようにするため、3行目あたりに以下のusingを追加
 ```cs
@@ -175,7 +179,7 @@ using System.Collections.Generic;
 	}
 ```
 - Unityに戻り、[Player]をプレハブ化したのち、[Hierarchy]ビューから[Player]を削除する
-- [Hierarchy]ビューで[CommMilkcocoa]を選択してから、[Project]ビューの[Player]プレハブを[Inspector]の[Pref Player]欄にドラッグ＆ドロップする
+- [Hierarchy]ビューで[Comm]を選択してから、[Project]ビューの[Player]プレハブを[Inspector]の[Pref Player]欄にドラッグ＆ドロップする
 - [File]>[Build & Run]でリビルドする
 
 以上で、Unityの準備完了。引き続き、JavaScriptに機能を追加する。
@@ -232,11 +236,121 @@ function login_error() {
   alert("同じ名前のユーザーがすでにいます。");
 }
 ```
+- 続いて、送受信用の関数を追加しておく
+```javascript
+// Unityから呼び出して、文字列をMilkcocoaに送信する関数Send
+function Send(dt) {
+  chatDataStore.send(dt);
+}
+
+// Milkcocoaからsendが届いた時に呼ばれるイベント。UnityのOnRecv関数をdata.valueを渡して呼び出す
+chatDataStore.on("send",function(data){
+  u.getUnity().SendMessage("Comm","OnRecv",data.value);
+});
+```
 - 上書き保存する
 - UnityのWebフォルダ内のindex.htmlを起動する。起動済みの場合は再読み込み
 - 名前欄に文字を入力して[login]ボタンを押す。プレイヤーが登場して、入力した名前が表示されれば成功
 
+Milkcocoa側の作業はこれで終わり。後は全てUnity側の作業になる。
+
 # プレイヤーの送信処理
+事前に立てた方針に従って作業する。
+
+## CMilkcocoaスクリプト
+- CMilkcocoaスクリプトをエディタで開いて、送信用の以下の関数を追加する
+```cs
+	/** milkcocoaへの送信*/
+	public void Send(string st) {
+		// JavaScriptのSend()関数にstを送る
+		Application.ExternalCall("Send",st);
+	}
+```
+- 受信のテスト用に以下の関数を追加する。他のプレイヤーの追加ルーチンはあとで実装する
+```cs
+	/** milkcocoaから受信*/
+	public void onRecv(string st) {
+		// 届いたデータを分解
+		string [] srecv = st.Split (",");
+		srecv[0] = WWW.UnEscapeURL (srecv [0]);
+
+		// 名前で検索
+		GameObject go = getPlayerByName (srecv [0]);
+		if (go != null) {
+			// 見つかれば受信関数を呼び出す
+			go.SendMessage ("OnRecv", srecv);
+		}
+	}
+```
+
+## CPlayerBaseスクリプト
+- CPlayerBaseをエディタで開いて、以下の変数を追加する
+```cs
+	/** 通信用のゲームオブジェクト*/
+	protected GameObject commObject = null;
+	/** ぶつかった相手の名前リスト*/
+	protected string sHitList = "";
+```
+- DoStart()関数を探して、関数内に以下の行を追加する
+```cs
+		commObject = GameObject.Find ("Comm");
+```
+- ぶつかった相手の名前リストを作成する。「OnCollisionEnter」関数の最後の方を確認して、まずは以下の行を探す
+```cs
+			// 相手の速度は0にする
+			othvel = Vector3.zero;
+			othvel.y = col.gameObject.rigidbody.velocity.y;
+			col.gameObject.rigidbody.velocity = othvel;
+```
+- 見つけた下に以下のコードを追加する
+```cs
+			// 当たった相手の名前を取り出してリストに加える
+			sHitList += ","+WWW.EscapeURL(col.gameObject.GetComponent<CPlayerBase>().sName);
+```
+
+## CPlayerスクリプト
+- CPlayerをエディタで開いて、以下の変数を追加する
+```cs
+	/** 受信済みフラグ*/
+	private bool isRecved = true;
+```
+- 受信用のメソッドを追加する
+``` cs
+	/** Milkcocoaからのデータの受信*/
+	public void OnRecv(string [] st) {
+		// 受信フラグを設定
+		isRecved = true;
+	}
+```
+- Update()関数を以下のように修正する
+```cs
+	void Update() {
+		float x = Input.GetAxisRaw ("Horizontal");
+		float y = Input.GetAxisRaw ("Vertical");
+		bool isJump = Input.GetButtonDown ("Jump");
+		UpdateMove (x, y, isJump);
+
+		// 通信オブジェクトが見つかり、かつ、受信済みの時に送信
+		if ((commObject != null) && (isRecved)) {
+			// 受信フラグを消す
+			isRecved = false;
+			// データを作成して送信
+			string st = WWW.EscapeURL(sName)
+				+","+iParam
+				+","+transform.position.x
+				+","+transform.position.y
+				+","+transform.position.z
+				+","+rigidbody.velocity.x
+				+","+rigidbody.velocity.y
+				+","+rigidbody.velocity.z
+				+","+x+","+y+","+(isJump ? "1" : "0")
+				+","+(tag=="DAMAGE" ? "1" : "0")
+				+sHitList;
+			commObject.SendMessage("Send",st);
+			sHitList = "";
+		}
+	}
+```
 
 
 
