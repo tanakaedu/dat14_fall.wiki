@@ -450,6 +450,18 @@ CMilkcocoaの受信時の処理に、名前が見つからなかった時の追�
 ```cs
 	protected bool checkGround(Collision col) {
 ```
+- 通信時は、体当たり判定はプレイヤーしか行わない。[void OnCollisionEnter]関数内の最初にある以下行を探す
+```cs
+		isGrounded |= checkGround(col);
+```
+- 見つけたコードの下の行に、以下のコードを追加する
+```cs
+		// 通信ありの時は、体当たり判定はプレイヤーでしか行わない
+		if ((commObject != null) && (!(this is CPlayer)) {
+			return;
+		}
+```
+- 上書き保存する
 
 ## 通信専用のプレハブを作成
 - 新規にC#スクリプトを作成して、CEnemyCommの名前にする
