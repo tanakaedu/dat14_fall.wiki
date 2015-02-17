@@ -70,7 +70,7 @@ Milkcocoaとの送受信メソッド
  - Commがnullか、あるいは、受信していない時は何もしない
  - 上記以外の時、プレイヤーの情報をテキストにまとめてCMilkcocoaのSendを呼び出して送信する
 
-## CEnemyMilkcocoa
+## CEnemyComm
 - 新規にスクリプトを作成
 - AIは不要なので、新しいプレハブを作り、CEnemyの代わりにこのスクリプトに入れ替える
 - 変数の追加
@@ -94,7 +94,7 @@ Milkcocoaとの送受信メソッド
 ```cs
 	/** 名前*/
 	[SerializeField]
-	private string _sname = "sumou";
+	private string _sname = "";
 	public string sName {
 		get 
 		{
@@ -351,6 +351,122 @@ Milkcocoa側の作業はこれで終わり。後は全てUnity側の作業にな
 		}
 	}
 ```
+
+# 受信処理
+最後に受信処理を実装する。
+
+## CMilkcocoaスクリプト
+CMilkcocoaの受信時の処理に、名前が見つからなかった時の追加処理を加える。
+- CMilkcocoaスクリプトをエディタで開く
+- 通信する敵用のプレハブを入れておく以下の変数を定義する
+```cs
+	// 敵用のプレハブ
+	public GameObject prefEnemyComm = null;
+```
+- 「public void OnRecv」関数を探して、if以降を以下のように変更する
+```cs
+		if (go == null) {
+			// 見つからないので、敵として新しく追加する
+			go = (GameObject)Instantiate (prefEnemyComm);
+			goPlayers.Add (go);
+		}
+		// 見つかれば受信関数を呼び出す
+		go.SendMessage ("OnRecv", srecv);
+```
+- プレイヤーの名前かどうかを確認する関数と、速度を０にする関数を以下のように追加する
+```cs
+	/** 指定の名前がプレイヤーかどうかを調べる*/
+	public bool isPlayerName(string name) {
+		return name == myPlayer.GetComponent<CPlayer> ().sName;
+	}
+
+	/** プレイヤーの速度を0にする*/
+	public void SetXZZero() {
+		myPlayer.SendMessage ("xzZero");
+	}
+```
+
+## CPlayerBaseスクリプトに機能を追加する
+- [CPlayerBase]スクリプトをエディタで開く
+- 以下の関数を追加する
+```cs
+	/** x-z速度を0にする*/
+	public void xzZero() {
+		Vector3 vel = Vector3.zero;
+		vel.y = rigidbody.velocity.y;
+		rigidbody.velocity = vel;
+	}
+```
+- 分かる人は、コードをシンプルにするためにOnCollisionEnter()内の処理のうち、敵の相手を0にする処理を、上記の関数に置き換えてみよう。col.gameObject.SendMessage("xzZero")を呼べばよい
+
+## 通信専用のプレハブを作成
+- 新規にC#スクリプトを作成して、CEnemyCommの名前にする
+- [Hierarchy]ビューの[Enemy]を１つ選び、名前を「EnemyComm」に変更する
+- 変更した[EnemyComm]オブジェクトを[Project]ビューにドラッグ＆ドロップしてプレハブにする
+- [CEnemy]スクリプトを削除する
+- [CEnemyComm]スクリプトを追加する
+- 上記が終わったら、[Hierachy]ビューから敵を全て削除する
+
+## CEnemyCommスクリプト
+CEnemyCommスクリプトに、送られてくるデータを処理するコードを追加する。
+- [CEnemyComm]スクリプトをエディタで開く
+- 以下の通りにする。全てコピー＆ペーストで置き換えてよい
+```cs
+using UnityEngine;
+using System.Collections;
+
+public class CEnemyComm : CPlayerBase {
+
+	// Use this for initialization
+	void Start () {
+		DoStart ();
+	}
+	
+	// Update is called once per frame
+	void Update () {
+		UpdateMove (fx, fy, isJump);
+		isJump = false;
+	}
+
+	/** 入力*/
+	private float fx = 0f;
+	private float fy = 0f;
+	private bool isJump = false;
+
+	/** データ受信*/
+	public void OnRecv(string [] st) {
+		// 名前を設定
+		sName = WWW.UnEscapeURL (st [0]);
+		// スコアを設定
+		iParam = int.Parse (st [1]);
+		// 座標設定
+		transform.position = new Vector3 (
+			float.Parse (st [2]),
+			float.Parse (st [3]),
+			float.Parse (st [4]));
+		// 速度設定
+		rigidbody.velocity = new Vector3 (
+			float.Parse (st [5]),
+			float.Parse (st [6]),
+			float.Parse (st [7]));
+		// 入力
+		fx = float.Parse(st[8]);
+		fy = float.Parse(st[9]);
+		isJump = st [10] == "1";
+		// 状態
+		tag = st [11] == 0 ? "Enemy" : "DAMAGE";
+	}
+}
+```
+
+
+
+
+- Unityに戻って、[Hierarchy]ビューから[Comm]オブジェクトを選択
+- [EnemyComm]プレハブを[Inspector]ビューの[Pref Enemy Comm]にドラッグ＆ドロップする
+
+
+
 
 
 
