@@ -393,7 +393,7 @@ Milkcocoa側の作業はこれで終わり。後は全てUnity側の作業にな
 - [public void OnRecv]関数を探して、関数の最後に以下の行を追加する
 ```cs
 		// 受信データ表示
-		slog = srecv.ToString();
+		slog = WWW.UnEscapeURL (st);
 ```
 - 上書き保存をしたら、[File]>[Build & Run]を選んでリビルドする
 - index.htmlを再読み込みをして、ログインしてみよう。成功すると、送信データがGUIで表示される
@@ -455,7 +455,7 @@ CMilkcocoaの受信時の処理に、名前が見つからなかった時の追�
 - 新規にC#スクリプトを作成して、CEnemyCommの名前にする
 - [Hierarchy]ビューの[Enemy]を１つ選び、名前を「EnemyComm」に変更する
 - 変更した[EnemyComm]オブジェクトを[Project]ビューにドラッグ＆ドロップしてプレハブにする
-- [CEnemy]スクリプトを削除する
+- [EnemyComm]オブジェクトの[CEnemy]スクリプトを削除する
 - [CEnemyComm]スクリプトを追加する
 - 上記が終わったら、[Hierachy]ビューから敵を全て削除する
 
@@ -538,7 +538,9 @@ public class CEnemyComm : CPlayerBase {
 - Unityに戻って、[Hierarchy]ビューから[Comm]オブジェクトを選択
 - [EnemyComm]プレハブを[Inspector]ビューの[Pref Enemy Comm]にドラッグ＆ドロップする
 
-以上で、ひとまず完成。
+以上でひとまず完成。[Build & Run]をしてリビルドしたら、index.htmlを再読み込みしてログインしよう。
+- インターネットに接続されたPCが2台あれば、もう一台にwebフォルダをコピーして、そちらでもindex.htmlを開いてログインしよう。連動して動くはずである
+- PCが1台しかない場合は、複数のタブでindex.htmlを開いて、名前を入力ログインする。Unity Web Playerは同時に1つしか動かないため、タブを切り替えながら動きを確認してみよう
 
 # 一定以上、データの受信がなかった相手は削除する
 - CEnemyCommスクリプトをエディタで開く
