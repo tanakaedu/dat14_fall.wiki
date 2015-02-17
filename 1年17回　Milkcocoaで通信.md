@@ -48,16 +48,17 @@ Milkcocoaとの送受信メソッド
  - 指定の名前のキャラクタを探す
  - 見つからなければその名前を設定して、プレイヤーとしてゲームに生成して、JavaScriptの成功関数を呼ぶ
  - 見つかればエラーを返す
-- Milkcocoaへの送信メソッド
+- Milkcocoaへの送信メソッドSend
  - 送信する文字列を受け取ってJavaScriptの送信関数を呼び出す
-- Milkcocoaからの受信メソッド。
+- Milkcocoaからの受信メソッドonRecv
  - JavaScriptから呼び出されるメソッド
  - 名前を確認して、合致する名前のプレイヤのonRecv関数に文字列を渡す
  - 名前がない場合はログイン処理を行う
 
 ## CPlayer
-- 受信済みフラグ(isRecved)を用意。最初の1回目は無条件に送信するので初期値はtrue
-- publicでCommMilkcocoaオブジェクトを設定する変数を追加
+- 変数の追加
+ - 受信済みフラグ(isRecved)を用意。最初の1回目は無条件に送信するので初期値はtrue
+ - publicでCommMilkcocoaオブジェクトを設定する変数を追加
 - onRecv関数を作成。中身は受信済みフラグを設定するのみ
 - Update()関数内に送信機能を追加
  - 操作に使ったx,y,ジャンプフラグを記録
@@ -67,8 +68,9 @@ Milkcocoaとの送受信メソッド
 ## CEnemyMilkcocoa
 - 新規にスクリプトを作成
 - AIは不要なので、新しいプレハブを作り、CEnemyの代わりにこのスクリプトに入れ替える
-- privateで、入力x,y,ジャンプを記録する変数を用意
-- publicで、CommMilkcocoaオブジェクトを設定する変数を追加
+- 変数の追加
+ - privateで、入力x,y,ジャンプを記録する変数を用意
+ - publicで、CommMilkcocoaオブジェクトを設定する変数を追加
 - CMilkcocoaから、受信したデータを受け取るonRectを以下の通り追加
  - 現在の座標を直接移動
  - 速度を設定する
