@@ -505,7 +505,7 @@ public class CEnemyComm : CPlayerBase {
 		fy = float.Parse(st[9]);
 		isJump = st [10] == "1";
 		// 状態
-		tag = st [11] == "0" ? "Enemy" : "DAMAGE";
+		tag = st [11] == "0" ? "Enemy" : "Damage";
 		// ぶつかった相手がプレイヤーかを確認
 		for (int i=12 ; i<st.Length ; i++) {
 			if (commObject.GetComponent<CMilkcocoa>().isPlayerName(WWW.UnEscapeURL(st[i])))
