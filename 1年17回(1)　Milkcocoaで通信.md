@@ -516,11 +516,6 @@ public class CEnemyComm : CPlayerBase {
 			}
 		}
 	}
-
-	/** 通信敵はぶつかり判定はしないので、上書きする*/
-	void OnCollisionEnter(Collision col) {
-		isGrounded |= checkGround (col);
-	}
 }
 ```
 - Unityに戻って、[Hierarchy]ビューから[Comm]オブジェクトを選択
