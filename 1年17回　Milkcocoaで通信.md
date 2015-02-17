@@ -18,8 +18,8 @@
  - [通信専用のプレハブを作成](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#%E9%80%9A%E4%BF%A1%E5%B0%82%E7%94%A8%E3%81%AE%E3%83%97%E3%83%AC%E3%83%8F%E3%83%96%E3%82%92%E4%BD%9C%E6%88%90)
  - [CEnemyCommスクリプト](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#cenemycomm%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88)
 - [一定以上、データの受信がなかった相手は削除する](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#%E4%B8%80%E5%AE%9A%E4%BB%A5%E4%B8%8A%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%8F%97%E4%BF%A1%E3%81%8C%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E7%9B%B8%E6%89%8B%E3%81%AF%E5%89%8A%E9%99%A4%E3%81%99%E3%82%8B)
-- [Unity純正のマルチプレイヤーネットワーク](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#unity%E7%B4%94%E6%AD%A3%E3%81%AE%E3%83%9E%E3%83%AB%E3%83%81%E3%83%97%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF)
 - [今後のあれこれ](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#%E4%BB%8A%E5%BE%8C%E3%81%AE%E3%81%82%E3%82%8C%E3%81%93%E3%82%8C)
+- [Unity純正のマルチプレイヤーネットワークについて](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#unity%E7%B4%94%E6%AD%A3%E3%81%AE%E3%83%9E%E3%83%AB%E3%83%81%E3%83%97%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF)
 
 # 連携の準備
 - [以前やった手順](https://github.com/tanakaedu/milkcocoa-unity/wiki)を元に、WebPlayerの環境を作成
@@ -551,10 +551,6 @@ public float DESTROY_TIME = 5f;
 		Invoke ("destroyMe",DESTROY_TIME);
 ```
 
-# Unity純正のマルチプレイヤーネットワーク
-- [Unity公式ドキュメント](http://docs-jp.unity3d.com/Documentation/Manual/NetworkedMultiplayer.html)
-- [Unity公式ドキュメント-状態同期の詳細](http://docs-jp.unity3d.com/Documentation/Components/net-StateSynchronization.html) Transform,Animation,Rigidbodyを同期できる(らしい)
-
 # 今後のあれこれ
 - テスト用に、敵のAIを持ちつつ、自分の座標を送信するプレハブ＆スクリプトを用意して、別PCで動作させる
 - Skyboxで背景をきれいに
@@ -564,3 +560,10 @@ public float DESTROY_TIME = 5f;
 - 名前やスコアを綺麗に表示
 - 障害物を配置
 - 地面を急にしてみたり
+
+# Unity純正のマルチプレイヤーネットワーク
+Unity自身もマルチプレイヤーネットワークの仕組みを持っている。説明は以下のあたりに。Milkcocoaを利用することによるメリットとデメリットについて考察してみよう。
+- [Unity公式ドキュメント](http://docs-jp.unity3d.com/Documentation/Manual/NetworkedMultiplayer.html)
+- [Unity公式ドキュメント-状態同期の詳細](http://docs-jp.unity3d.com/Documentation/Components/net-StateSynchronization.html) Transform,Animation,Rigidbodyを同期できる(らしい)
+
+[ページトップへ](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E%E3%80%80Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1)
