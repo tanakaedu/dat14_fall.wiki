@@ -218,7 +218,7 @@ function clickEvent(){
     document.getElementById("btn").style.display="none";
     textName.style.display="none";
     // Unityのloginを呼び出す
-    u.getUnity().SendMessage("CommMilkcocoa","login",textName.value);
+    u.getUnity().SendMessage("Comm","login",textName.value);
   }
 }
 ```
@@ -232,7 +232,7 @@ function login_ok() {
 function login_error() {
   isLogin = false;
   document.getElementById("btn").style.display="inline";
-  document.getElementById("nm").style.display="inline";
+  textName.style.display="inline";
   alert("同じ名前のユーザーがすでにいます。");
 }
 ```
