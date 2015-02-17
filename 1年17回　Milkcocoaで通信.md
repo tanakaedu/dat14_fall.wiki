@@ -163,8 +163,8 @@ using System.Collections.Generic;
 
 	// ログイン処理
 	public void login(string nm) {
-		// 同じ名前のプレイヤーを探す
-		if (getPlayerByName (nm) != null) {
+		// 名前が入力されていない、あるいは、同じ名前のプレイヤーがいたら、エラーを返す
+		if ((nm.Length == 0) || (getPlayerByName (nm) != null)) {
 			// 同じ名前のプレイヤーがいるので、JavaScriptのエラー関数を呼び出す
 			Application.ExternalCall ("login_error", "");
 			return;
@@ -399,7 +399,10 @@ CMilkcocoaの受信時の処理に、名前が見つからなかった時の追�
 ```
 - 分かる人は、コードをシンプルにするためにOnCollisionEnter()内の処理のうち、敵の相手を0にする処理を、上記の関数に置き換えてみよう。col.gameObject.SendMessage("xzZero")を呼べばよい
 - 当たり判定において、跳ね飛ばす判定はプレイヤーのみに限定する
-
+- [bool checkGround]関数を探して、以下のように行の最初に「protected」を追加する
+```cs
+	protected bool checkGround(Collision col) {
+```
 
 ## 通信専用のプレハブを作成
 - 新規にC#スクリプトを作成して、CEnemyCommの名前にする
@@ -418,6 +421,8 @@ using UnityEngine;
 using System.Collections;
 
 public class CEnemyComm : CPlayerBase {
+	/** データを受信してから、この秒数経過して次の受信がなかったら接続が切れたものとして消す*/
+	public float DESTROY_TIME = 5f;
 
 	// Use this for initialization
 	void Start () {
@@ -435,8 +440,17 @@ public class CEnemyComm : CPlayerBase {
 	private float fy = 0f;
 	private bool isJump = false;
 
+	/** 自分を削除*/
+	public void DestroyMe() {
+		Destroy (gameObject);
+	}
+
 	/** データ受信*/
 	public void OnRecv(string [] st) {
+		// 削除タイマーのキャンセルと再設定
+		CancelInvoke ();
+		Invoke ("DestroyMe",DESTROY_TIME);
+
 		// 名前を設定
 		sName = WWW.UnEscapeURL (st [0]);
 		// スコアを設定
@@ -456,17 +470,28 @@ public class CEnemyComm : CPlayerBase {
 		fy = float.Parse(st[9]);
 		isJump = st [10] == "1";
 		// 状態
-		tag = st [11] == 0 ? "Enemy" : "DAMAGE";
+		tag = st [11] == "0" ? "Enemy" : "DAMAGE";
+		// ぶつかった相手がプレイヤーかを確認
+		for (int i=12 ; i<st.Length ; i++) {
+			if (commObject.GetComponent<CMilkcocoa>().isPlayerName(WWW.UnEscapeURL(st[i])))
+			{
+				// プレイヤーが見つかったので、プレイヤーの速度をクリアする
+				commObject.SendMessage("SetXZZero");
+				return;
+			}
+		}
+	}
+
+	/** 通信敵はぶつかり判定はしないので、上書きする*/
+	void OnCollisionEnter(Collision col) {
+		isGrounded |= checkGround (col);
 	}
 }
 ```
-
-
-
-
 - Unityに戻って、[Hierarchy]ビューから[Comm]オブジェクトを選択
 - [EnemyComm]プレハブを[Inspector]ビューの[Pref Enemy Comm]にドラッグ＆ドロップする
 
+以上で、ひとまず完成。
 
 # 一定以上、データの受信がなかった相手は削除する
 - CEnemyCommスクリプトをエディタで開く
