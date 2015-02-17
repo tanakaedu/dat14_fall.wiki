@@ -76,18 +76,165 @@ Milkcocoaとの送受信メソッド
 - Update()で、記録してあった入力x,y,ジャンプで移動操作。ジャンプは使ったらクリアする
 
 #　作業手順
-## WebPlayerの設定を行う
-https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD01-Unity%E3%81%AEWeb%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%80%81Milkcocoa%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%92%E8%BF%BD%E5%8A%A0%28Unity4.6%E8%BF%BD%E8%A8%98%29
-- 上のリンクを開いて、「WebPlayerの設定を行う」を進める
-- 画面設定を解説通り、640x360に変更
-- 「MilkcocoaをUnityのWebページに埋め込む」もやる
+# WebPlayerの設定を行う
+- [作業01 UnityのWebページを作成して、Milkcocoaのチュートリアルを追加](https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD01-Unity%E3%81%AEWeb%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%80%81Milkcocoa%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%92%E8%BF%BD%E5%8A%A0%28Unity4.6%E8%BF%BD%E8%A8%98%29) を開いて、「WebPlayerを設定する」を行い、WebPlayerで実行できるようにする。この時、画面設定を解説通り、640x360に変更する
+- [MilkcocoaをUnityのWebページに埋め込む](https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD01-Unity%E3%81%AEWeb%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%80%81Milkcocoa%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%92%E8%BF%BD%E5%8A%A0%28Unity4.6%E8%BF%BD%E8%A8%98%29#milkcocoa%E3%82%92unity%E3%81%AEweb%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AB%E5%9F%8B%E3%82%81%E8%BE%BC%E3%82%80)に従って作業して、Milkcocoaでチャットできるようにする
 
-## 作業03を参考にログインを作成
-https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD03-%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AE%E5%AE%9F%E8%A3%85%28Unity4.6%E8%BF%BD%E8%A8%98%29
-- CPlayerBase.csに、名前の取得(getPlayerName)と設定(setPlayerName)を追加
-- [SerializeField]を付けると、privateを公開できる
-- sNameはプロパティにしよう(簡単に入力する手段は以下)
-http://qiita.com/RyotaMurohoshi/items/b64b36009ba652b21e2c
+# キャラクターのパラメータにアクセスできるようにする
+- CPlayerBaseスクリプトを開く
+- sNameとiParamの変数宣言を探して、あれば次のように変更する。なければ以下を追加する
+```cs
+	/** 名前*/
+	[SerializeField]
+	private string _sname = "sumou";
+	public string sName {
+		get 
+		{
+			return _sname;
+		}
+		set
+		{
+			_sname = value;
+		}
+	}
+	/** パラメータ*/
+	[SerializeField]
+	private int _iparam = 0;
+	public int iParam {
+		get
+		{
+			return _iparam;
+		}
+		set
+		{
+			_iparam = value;
+		}
+	}
+
+```
+- かなり長くなるが、上記は行儀がよさそうな変数（プロパティ）の用意方法である。
+ - [SerializeField]をprivate変数の前に記載しておくと、Inspectorで編集可能になる。Unityのマニュアルでは「ほとんどのケースで使用する必要がありません」と書かれてあるが、publicを嫌う場合に利用する可能性があるので、例示しておく
+ - getとsetは**アクセサ**という。代入文の形で操作できるが、内部的にはgetやsetの関数が呼ばれる。変数に直接アクセスさせないことで、データを記録する前に妥当な内容かを検証したりできるようになる
+ - なぜこのようにするかなどはこちらを参照のこと→[RyotaMurohoshi. インスペクターで値も設定したいけど，プロパティを使いたい。めんどくさいのも嫌！](http://qiita.com/RyotaMurohoshi/items/b64b36009ba652b21e2c)
+ - ここまでするかは開発方針や好み次第。小さいプロジェクトなら不要だろう。大きいプロジェクトの場合はこのようにした方がよいと思うが、開発方針に従えばよい
+- 上記に書き換えたら、Unityで実行してみて以前通り動くことを確認する
+
+# ログインできるようにする
+- 新しくCMilkcocoaというC#スクリプトを作成する
+- [GameObject]>[Create Empty]で、新しい空のゲームオブジェクトを作成して、「CommMilkcocoa」という名前に変更する
+- CMilkcocoaスクリプトを、CommMilkcocoaオブジェクトにドラッグ＆ドロップする
+- CMilkcocoaスクリプトを開く
+- 登録されているプレイヤーから、指定の名前のものを選択する関数を用意する。まずはListを使えるようにするため、3行目あたりに以下のusingを追加
+```cs
+using System.Collections.Generic;
+```
+- 6行目付近に、以下の変数定義を追加。これは、登録したゲームオブジェクトを記録するためのもの。List<型>は、可変長の配列のようなもの
+```cs
+	// 登録したゲームオブジェクト
+	private List<GameObject> goPlayers = new List<GameObject>();
+```
+- 以下の関数を追加
+```cs
+	// 指定の名前のゲームオブジェクトを返す。見つからない時はnullを返す
+	GameObject getPlayerByName(string nm) {
+		foreach (GameObject go in goPlayers) {
+			if (go.GetComponent<CPlayerBase>().sName.CompareTo(nm) == 0) {
+				return go;
+			}
+		}
+		return null;
+	}
+```
+- 以下のログイン処理を追加する
+```cs
+	// プレイヤーのプレハブ
+	public GameObject prefPlayer = null;
+
+	// プレイヤーのインスタンス
+	private GameObject myPlayer = null;
+
+	// ログイン処理
+	public void login(string nm) {
+		// 同じ名前のプレイヤーを探す
+		if (getPlayerByName (nm) != null) {
+			// 同じ名前のプレイヤーがいるので、JavaScriptのエラー関数を呼び出す
+			Application.ExternalCall ("login_error", "");
+			return;
+		}
+		
+		// 登録
+		myPlayer = (GameObject)Instantiate (prefPlayer);
+		myPlayer.GetComponent<CPlayer>().sName = nm;
+		myPlayer.SendMessage ("Respawn");
+		goPlayers.Add (myPlayer);
+		Application.ExternalCall ("login_ok");
+	}
+```
+- Unityに戻り、[Player]をプレハブ化したのち、[Hierarchy]ビューから[Player]を削除する
+- [Hierarchy]ビューで[CommMilkcocoa]を選択してから、[Project]ビューの[Player]プレハブを[Inspector]の[Pref Player]欄にドラッグ＆ドロップする
+- [File]>[Build & Run]でリビルドする
+
+以上で、Unityの準備完了。引き続き、JavaScriptに機能を追加する。
+
+## index.htmlの作業
+- Unityのプロジェクトフォルダ内の[web]フォルダを開いて、[index.html]をVisualStudioなどで開く
+- 131行目付近に、textareaのタグがある。チャット機能は使わないのでタグは消す
+- 消した行のかわりに名前の入力欄を作成するために以下のタグを追加
+```html
+        <input type="text" name="" id="nm" maxlength="16" />
+```
+- 2行下にbuttonタグがあるので、以下のように修正。btnというIDで指定できるようにして、表示をlogin!に変更する
+```html
+        <button name="button" id="btn" onClick="clickEvent()">login!</button>
+```
+- 上書き保存する
+
+## JavaScriptの作業
+- main.jsをVisualStudioなどで開く
+- 4行目を以下のように修正して、名前欄とログイン済みかのフラグを記録する変数を定義する
+```javascript
+var textName, isLogin;
+```
+- すぐ下のwindow.onloadを以下のように修正。名前欄をtextNameでアクセスできるようにして、ログインフラグを下す
+```javascript
+window.onload = function(){
+  textName = document.getElementById("nm");
+  isLogin = false;
+}
+```
+- ボタンの処理を行うclickEvent()を以下のように修正
+```javascript
+function clickEvent(){
+  if (!isLogin) {
+    isLogin = true;
+    document.getElementById("btn").style.display="none";
+    textName.style.display="none";
+    // Unityのloginを呼び出す
+    u.getUnity().SendMessage("CommMilkcocoa","login",textName.value);
+  }
+}
+```
+- ファイルの一番下に、以下のプログラムを追加する
+```javascript
+// 成功。特にやることはないので空
+function login_ok() {
+}
+
+// エラー
+function login_error() {
+  isLogin = false;
+  document.getElementById("btn").style.display="inline";
+  document.getElementById("nm").style.display="inline";
+  alert("同じ名前のユーザーがすでにいます。");
+}
+```
+- 上書き保存する
+- UnityのWebフォルダ内のindex.htmlを起動する。起動済みの場合は再読み込み
+- 名前欄に文字を入力して[login]ボタンを押す。プレイヤーが登場して、入力した名前が表示されれば成功
+
+# プレイヤーの送信処理
+
+
 
 # テスト用に、プレイヤーの代わりに敵のAIを持っているものもビルドして、別PCで動作させる
 
