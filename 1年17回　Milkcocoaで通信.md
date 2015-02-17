@@ -468,9 +468,6 @@ using UnityEngine;
 using System.Collections;
 
 public class CEnemyComm : CPlayerBase {
-	/** データを受信してから、この秒数経過して次の受信がなかったら接続が切れたものとして消す*/
-	public float DESTROY_TIME = 5f;
-
 	// Use this for initialization
 	void Start () {
 		DoStart ();
@@ -487,17 +484,8 @@ public class CEnemyComm : CPlayerBase {
 	private float fy = 0f;
 	private bool isJump = false;
 
-	/** 自分を削除*/
-	public void DestroyMe() {
-		Destroy (gameObject);
-	}
-
 	/** データ受信*/
 	public void OnRecv(string [] st) {
-		// 削除タイマーのキャンセルと再設定
-		CancelInvoke ();
-		Invoke ("DestroyMe",DESTROY_TIME);
-
 		// 名前を設定
 		sName = WWW.UnEscapeURL (st [0]);
 		// スコアを設定
