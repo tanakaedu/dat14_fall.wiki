@@ -398,6 +398,8 @@ CMilkcocoaの受信時の処理に、名前が見つからなかった時の追�
 	}
 ```
 - 分かる人は、コードをシンプルにするためにOnCollisionEnter()内の処理のうち、敵の相手を0にする処理を、上記の関数に置き換えてみよう。col.gameObject.SendMessage("xzZero")を呼べばよい
+- 当たり判定において、跳ね飛ばす判定はプレイヤーのみに限定する
+
 
 ## 通信専用のプレハブを作成
 - 新規にC#スクリプトを作成して、CEnemyCommの名前にする
@@ -466,9 +468,26 @@ public class CEnemyComm : CPlayerBase {
 - [EnemyComm]プレハブを[Inspector]ビューの[Pref Enemy Comm]にドラッグ＆ドロップする
 
 
-
-
-
+# 一定以上、データの受信がなかった相手は削除する
+- CEnemyCommスクリプトをエディタで開く
+- キャラクタを削除するのに利用するタイマーの時間を定義する
+```cs
+/** データを受信してから、この秒数経過して次の受信がなかったら接続が切れたものとして消す*/
+public float DESTROY_TIME = 5f;
+```
+- 自分自身を削除する関数を追加する
+```cs
+	/** 自分を削除*/
+	public void DestroyMe() {
+		Destroy (gameObject);
+	}
+```
+- [public void OnRecv]関数を探して、最初に以下のタイマー処理を追加する
+```cs
+		// 削除タイマーのキャンセルと再設定
+		CancelInvoke ();
+		Invoke ("destroyMe",DESTROY_TIME);
+```
 
 # テスト用に、プレイヤーの代わりに敵のAIを持っているものもビルドして、別PCで動作させる
 
