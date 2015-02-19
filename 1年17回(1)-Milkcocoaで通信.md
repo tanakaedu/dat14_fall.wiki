@@ -106,8 +106,8 @@ Milkcocoaとの送受信メソッド
 
 #　作業手順
 # WebPlayerの設定を行う
-- [作業01 UnityのWebページを作成して、Milkcocoaのチュートリアルを追加](https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD01-Unity%E3%81%AEWeb%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%80%81Milkcocoa%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%92%E8%BF%BD%E5%8A%A0%28Unity4.6%E8%BF%BD%E8%A8%98%29) を開いて、「WebPlayerを設定する」を行い、WebPlayerで実行できるようにする。この時、画面設定を解説通り、640x360に変更する
-- [MilkcocoaをUnityのWebページに埋め込む](https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD01-Unity%E3%81%AEWeb%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%80%81Milkcocoa%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%92%E8%BF%BD%E5%8A%A0%28Unity4.6%E8%BF%BD%E8%A8%98%29#milkcocoa%E3%82%92unity%E3%81%AEweb%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AB%E5%9F%8B%E3%82%81%E8%BE%BC%E3%82%80)に従って作業して、Milkcocoaでチャットできるようにする
+- [作業01 UnityのWebページを作成して、Milkcocoaのチュートリアルを追加](https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD01-Unity%E3%81%AEWeb%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%80%81Milkcocoa%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%92%E8%BF%BD%E5%8A%A0(Unity4.6%E8%BF%BD%E8%A8%98)#webplayer%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B) を開いて、「WebPlayerを設定する」を行い、WebPlayerで実行できるようにする。この時、画面設定を解説通り、640x360に変更する
+- [MilkcocoaをUnityのWebページに埋め込む](https://github.com/tanakaedu/milkcocoa-unity/wiki/%E4%BD%9C%E6%A5%AD01-Unity%E3%81%AEWeb%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%80%81Milkcocoa%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%92%E8%BF%BD%E5%8A%A0(Unity4.6%E8%BF%BD%E8%A8%98)#milkcocoa%E3%82%92unity%E3%81%AEweb%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AB%E5%9F%8B%E3%82%81%E8%BE%BC%E3%82%80)に従って作業して、Milkcocoaでチャットできるようにする
 
 # キャラクターのパラメータにアクセスできるようにする
 - CPlayerBaseスクリプトを開く
