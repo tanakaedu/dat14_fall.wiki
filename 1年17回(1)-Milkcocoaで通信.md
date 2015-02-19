@@ -552,7 +552,7 @@ public float DESTROY_TIME = 5f;
 ```cs
 		// 削除タイマーのキャンセルと再設定
 		CancelInvoke ();
-		Invoke ("destroyMe",DESTROY_TIME);
+		Invoke ("DestroyMe",DESTROY_TIME);
 ```
 
 # 今後のあれこれ
