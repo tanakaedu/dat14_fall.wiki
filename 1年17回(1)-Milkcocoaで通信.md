@@ -569,4 +569,4 @@ Unity自身もマルチプレイヤーネットワークの仕組みを持って
 - [Unity公式ドキュメント](http://docs-jp.unity3d.com/Documentation/Manual/NetworkedMultiplayer.html)
 - [Unity公式ドキュメント-状態同期の詳細](http://docs-jp.unity3d.com/Documentation/Components/net-StateSynchronization.html) Transform,Animation,Rigidbodyを同期できる(らしい)
 
-[ページトップへ](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E(1)-Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1)
+[ページトップへ](https://github.com/tanakaedu/dat14_fall/wiki/1%E5%B9%B417%E5%9B%9E(1)-Milkcocoa%E3%81%A7%E9%80%9A%E4%BF%A1#%E7%9B%AE%E6%AC%A1)
