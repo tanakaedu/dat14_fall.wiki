@@ -419,8 +419,11 @@ CMilkcocoaの受信時の処理に、名前が見つからなかった時の追�
 ```
 - プレイヤーの名前かどうかを確認する関数と、速度を０にする関数を以下のように追加する
 ```cs
-	/** 指定の名前がプレイヤーかどうかを調べる*/
+	/** 指定の名前がプレイヤーかどうかを調べる(2015/2/20 19時修正)*/
 	public bool isPlayerName(string name) {
+		if (myPlayer == null) {
+			return false;
+		}
 		return name == myPlayer.GetComponent<CPlayer> ().sName;
 	}
 
